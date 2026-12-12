@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="雨田燻美式煙燻肉商品總覽與預算配餐" />
+    <title>商品總覽｜雨田燻 Lei's Smoker</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main-content">跳到主要內容</a>
+    <header class="site-header">
+      <a href="index.html" class="brand-logo" aria-label="雨田燻首頁">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <path
+            d="M32 8c-3 10 9 12 4 23-4 9-18 12-10 25"
+            fill="none"
+            stroke="#b53a20"
+            stroke-width="6"
+          />
+          <path
+            d="M43 12c-2 11 10 16 5 27-3 7-10 10-9 17"
+            fill="none"
+            stroke="#17130f"
+            stroke-width="5"
+          />
+        </svg>
+        <span class="brand-name">雨田燻 Lei's Smoker</span>
+      </a>
+      <nav class="primary-nav" id="primary-nav" aria-label="主要導覽">
+        <ul>
+          <li><a href="index.html">首頁</a></li>
+          <li><a href="brand.html">品牌介紹</a></li>
+          <li><a href="products.html" aria-current="page">商品總覽</a></li>
+          <li><a href="product-detail.html">招牌明細</a></li>
+          <li><a href="locations.html">出車地點</a></li>
+          <li><a href="checkout.html">付款與配送</a></li>
+          <li><a href="about.html">關於我們</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button type="button" id="theme-toggle-btn" aria-pressed="false">
+          日間市集模式
+        </button>
+        <a href="cart.html" class="cart-link"
+          >購物車 <span id="cart-badge" class="badge">0</span></a
+        >
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+        >
+          選單
+        </button>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <header class="page-heading container">
+        <p class="eyebrow">SMOKED WITH PATIENCE</p>
+        <h1 class="section-title">從第一口開始，挑選你的煙燻時刻</h1>
+        <p>經典主食、飽足餐盒、超值分享與街頭配菜，一次看完整菜單。</p>
+      </header>
+
+      <section
+        id="budget-planner"
+        class="section planner-section"
+        aria-labelledby="planner-heading"
+      >
+        <div class="container">
+          <p class="eyebrow">SMART MEAL PLANNER</p>
+          <h2 id="planner-heading" class="section-title">
+            學生／上班族智慧預算配餐器
+          </h2>
+          <form id="budget-form" class="budget-form" novalidate>
+            <div class="planner-fields">
+              <div class="form-field">
+                <label for="budget-input">預算金額（NT$）</label>
+                <input
+                  type="number"
+                  id="budget-input"
+                  min="45"
+                  max="50000"
+                  placeholder="例如：200"
+                  inputmode="numeric"
+                />
+              </div>
+              <div class="form-field">
+                <label for="people-select">用餐人數</label>
+                <select id="people-select">
+                  <option value="1">1 人</option>
+                  <option value="2">2 人</option>
+                  <option value="3">3 人</option>
+                  <option value="4">4 人</option>
+                </select>
+              </div>
+              <button type="submit" class="button">為我配餐</button>
+              <button
+                type="button"
+                id="reset-budget-btn"
+                class="button secondary"
+              >
+                清除重設
+              </button>
+            </div>
+            <div id="budget-status" role="status" aria-live="polite"></div>
+          </form>
+          <div id="budget-result" aria-label="預算配餐推薦結果"></div>
+        </div>
+      </section>
+
+      <section class="section container" aria-labelledby="catalog-heading">
+        <div class="catalog-heading">
+          <div>
+            <p class="eyebrow">OUR MENU</p>
+            <h2 id="catalog-heading" class="section-title">餐車菜單</h2>
+          </div>
+        </div>
+        <div id="catalog-controls" class="catalog-controls">
+          <div class="category-buttons" role="group" aria-label="商品分類">
+            <button type="button" data-category="all" aria-pressed="true">
+              全部
+            </button>
+            <button type="button" data-category="main" aria-pressed="false">
+              經典主食
+            </button>
+            <button type="button" data-category="box" aria-pressed="false">
+              飽足餐盒
+            </button>
+            <button type="button" data-category="combo" aria-pressed="false">
+              超值分享
+            </button>
+            <button type="button" data-category="side" aria-pressed="false">
+              配菜醬飲
+            </button>
+          </div>
+          <div class="sort-field">
+            <label for="sort-select">價格排序</label
+            ><select id="sort-select">
+              <option value="recommended">預設推薦</option>
+              <option value="low-high">價格低到高</option>
+              <option value="high-low">價格高到低</option>
+            </select>
+          </div>
+        </div>
+        <div id="catalog-status" role="status" aria-live="polite"></div>
+        <div id="products-grid" class="products-grid" aria-live="polite">
+          <article
+            class="product-card"
+            data-product-id="P01"
+            data-category="main"
+            data-price="260"
+          >
+            <!-- 【示意素材替換點】：商品總覽圖片請依各實際商品攝影替換。 -->
+            <img src="images/brisket.jpg" alt="果木煙燻牛胸肉示意照" />
+            <div class="product-card-body">
+              <p class="eyebrow">經典主食</p>
+              <h3>招牌煙燻牛胸</h3>
+              <p>果木慢燻、外層焦香，切片呈現豐富肉汁。</p>
+              <strong>NT$ 260</strong>
+              <div class="product-actions">
+                <a class="button secondary" href="product-detail.html?id=P01"
+                  >查看明細</a
+                ><button
+                  type="button"
+                  class="button add-cart-btn"
+                  data-product-id="P01"
+                >
+                  加入購物車
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-brand">
+        <h2>雨田燻 Lei's Smoker</h2>
+        <p>慢火煙燻，街頭遇見美式風味。</p>
+      </div>
+      <nav class="footer-links" aria-label="頁尾快速導覽">
+        <a href="index.html">首頁</a><a href="brand.html">品牌介紹</a
+        ><a href="products.html">商品總覽</a>
+        <a href="product-detail.html">招牌明細</a
+        ><a href="locations.html">出車地點</a
+        ><a href="checkout.html">付款與配送</a> <a href="cart.html">購物車</a
+        ><a href="about.html">關於我們</a>
+      </nav>
+      <div class="social-links">
+        <a href="#" aria-label="雨田燻 Lei's Smoker Facebook粉絲專頁"
+          >Facebook</a
+        ><a href="#" aria-label="雨田燻 Lei's Smoker Instagram">Instagram</a>
+      </div>
+      <p class="demo-note">
+        示意素材聲明：本網站部分品牌、粉專與場次資料為示意，僅供課程作業使用，正式營運前請以官方公告為準。
+      </p>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>

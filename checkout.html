@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="雨田燻餐車自取、冷凍宅配與多元付款方式" />
+    <title>付款與配送｜雨田燻 Lei's Smoker</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main-content">跳到主要內容</a>
+    <header class="site-header">
+      <a href="index.html" class="brand-logo" aria-label="雨田燻首頁">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <path
+            d="M32 8c-3 10 9 12 4 23-4 9-18 12-10 25"
+            fill="none"
+            stroke="#b53a20"
+            stroke-width="6"
+          />
+          <path
+            d="M43 12c-2 11 10 16 5 27-3 7-10 10-9 17"
+            fill="none"
+            stroke="#17130f"
+            stroke-width="5"
+          />
+        </svg>
+        <span class="brand-name">雨田燻 Lei's Smoker</span>
+      </a>
+      <nav class="primary-nav" id="primary-nav" aria-label="主要導覽">
+        <ul>
+          <li><a href="index.html">首頁</a></li>
+          <li><a href="brand.html">品牌介紹</a></li>
+          <li><a href="products.html">商品總覽</a></li>
+          <li><a href="product-detail.html">招牌明細</a></li>
+          <li><a href="locations.html">出車地點</a></li>
+          <li><a href="checkout.html" aria-current="page">付款與配送</a></li>
+          <li><a href="about.html">關於我們</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button type="button" id="theme-toggle-btn" aria-pressed="false">
+          日間市集模式
+        </button>
+        <a href="cart.html" class="cart-link"
+          >購物車 <span id="cart-badge" class="badge">0</span></a
+        >
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+        >
+          選單
+        </button>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <header class="section container">
+        <p class="eyebrow">CHECKOUT</p>
+        <h1 class="section-title">付款與配送</h1>
+        <p>選擇最適合你的取餐方式，確認訂單資料後即可送出。</p>
+      </header>
+      <div class="container checkout-intro">
+        <section class="checkout-info" aria-labelledby="delivery-info-title">
+          <h2 id="delivery-info-title">取餐與配送方式</h2>
+          <ul>
+            <li>
+              <strong>餐車現場自取：</strong
+              >選擇出車場次，於預約時段到場取餐，免運費。
+            </li>
+            <li>
+              <strong>冷凍真空宅配：</strong>冷凍包裝寄送，訂單未滿 NT$ 1,000
+              收取 NT$ 160 運費，滿 NT$ 1,000 免運。
+            </li>
+          </ul>
+        </section>
+        <section class="checkout-info" aria-labelledby="payment-info-title">
+          <h2 id="payment-info-title">多元付款方式</h2>
+          <ul>
+            <li>現場現金：自取訂單取餐時付款。</li>
+            <li>LINE Pay：依確認訊息取得付款方式。</li>
+            <li>銀行轉帳：送出訂單後提供轉帳資訊。</li>
+          </ul>
+        </section>
+      </div>
+
+      <section class="section container" aria-labelledby="checkout-form-title">
+        <h2 id="checkout-form-title" class="section-title">訂購資料</h2>
+        <form id="checkout-form" class="checkout-form" novalidate>
+          <fieldset class="choice-fieldset">
+            <legend>取餐模式</legend>
+            <div class="choice-option">
+              <input
+                id="delivery-mode-pickup"
+                type="radio"
+                name="deliveryMode"
+                value="pickup"
+                checked
+              /><label for="delivery-mode-pickup">餐車現場自取</label>
+            </div>
+            <div class="choice-option">
+              <input
+                id="delivery-mode-delivery"
+                type="radio"
+                name="deliveryMode"
+                value="delivery"
+              /><label for="delivery-mode-delivery">冷凍真空宅配</label>
+            </div>
+          </fieldset>
+          <div id="pickup-fields" class="form-field">
+            <label for="pickup-location-select">選擇自取場次</label>
+            <select id="pickup-location-select" name="pickupLocation">
+              <option value="">請選擇場次</option>
+              <option value="wed-meimei">週三｜勤美綠園道 17:00–20:30</option>
+              <option value="thu-wenxin">週四｜文心森林公園 16:30–20:00</option>
+              <option value="fri-tunghai">週五｜東海商圈 17:00–21:30</option>
+              <option value="sat-fengchia">週六｜逢甲夜市 16:30–20:30</option>
+              <option value="sun-tsaowu">週日｜草悟廣場 11:30–16:00</option>
+            </select>
+            <span class="field-error" id="pickup-location-error"></span>
+          </div>
+          <div id="delivery-fields" class="form-field" hidden>
+            <label for="delivery-address">宅配地址</label
+            ><textarea
+              id="delivery-address"
+              name="deliveryAddress"
+              autocomplete="street-address"
+              placeholder="請填寫完整收件地址"
+            ></textarea
+            ><span class="field-error" id="delivery-address-error"></span>
+          </div>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="customer-name">訂購人姓名</label
+              ><input
+                id="customer-name"
+                name="customerName"
+                type="text"
+                autocomplete="name"
+              /><span class="field-error" id="customer-name-error"></span>
+            </div>
+            <div class="form-field">
+              <label for="customer-phone">手機號碼</label
+              ><input
+                id="customer-phone"
+                name="customerPhone"
+                type="tel"
+                autocomplete="tel"
+                inputmode="tel"
+              /><span class="field-error" id="customer-phone-error"></span>
+            </div>
+          </div>
+          <fieldset class="choice-fieldset">
+            <legend>付款方式</legend>
+            <div class="choice-option">
+              <input
+                id="payment-cash"
+                type="radio"
+                name="paymentMethod"
+                value="cash"
+                checked
+              /><label for="payment-cash">現場現金</label>
+            </div>
+            <div class="choice-option">
+              <input
+                id="payment-linepay"
+                type="radio"
+                name="paymentMethod"
+                value="linepay"
+              /><label for="payment-linepay">LINE Pay</label>
+            </div>
+            <div class="choice-option">
+              <input
+                id="payment-transfer"
+                type="radio"
+                name="paymentMethod"
+                value="transfer"
+              /><label for="payment-transfer">銀行轉帳</label>
+            </div>
+          </fieldset>
+          <div class="form-field">
+            <label for="order-note">訂單備註</label
+            ><textarea
+              id="order-note"
+              name="orderNote"
+              placeholder="飲食提醒或其他需求（選填）"
+            ></textarea>
+          </div>
+          <section
+            class="checkout-summary"
+            aria-labelledby="checkout-summary-title"
+          >
+            <h3 id="checkout-summary-title">訂單金額摘要</h3>
+            <div id="checkout-summary-list"></div>
+            <dl>
+              <div>
+                <dt>商品小計</dt>
+                <dd id="checkout-subtotal">NT$ 0</dd>
+              </div>
+              <div>
+                <dt>宅配運費</dt>
+                <dd id="checkout-shipping-fee">NT$ 0</dd>
+              </div>
+              <div class="final-total">
+                <dt>應付金額</dt>
+                <dd id="checkout-final-total">NT$ 0</dd>
+              </div>
+            </dl>
+          </section>
+          <div
+            id="checkout-form-status"
+            class="form-status"
+            role="status"
+            aria-live="polite"
+          ></div>
+          <button type="submit" class="button">確認送出訂單</button>
+        </form>
+      </section>
+
+      <dialog id="order-receipt-modal" aria-labelledby="receipt-title">
+        <div class="receipt-content">
+          <p class="eyebrow">ORDER RECEIVED</p>
+          <h2 id="receipt-title">訂單已建立</h2>
+          <p>感謝支持雨田燻，這是你的模擬訂單編號：</p>
+          <p id="receipt-order-id" class="receipt-order-id"></p>
+          <p>此頁為前端示意流程，正式付款與配送請以官方通知為準。</p>
+          <button type="button" id="receipt-home-btn" class="button">
+            關閉並返回首頁
+          </button>
+        </div>
+      </dialog>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-brand">
+        <h2>雨田燻 Lei's Smoker</h2>
+        <p>慢火煙燻，街頭遇見美式風味。</p>
+      </div>
+      <nav class="footer-links" aria-label="頁尾快速導覽">
+        <a href="index.html">首頁</a><a href="brand.html">品牌介紹</a
+        ><a href="products.html">商品總覽</a>
+        <a href="product-detail.html">招牌明細</a
+        ><a href="locations.html">出車地點</a
+        ><a href="checkout.html">付款與配送</a> <a href="cart.html">購物車</a
+        ><a href="about.html">關於我們</a>
+      </nav>
+      <div class="social-links">
+        <a href="#" aria-label="雨田燻 Lei's Smoker Facebook粉絲專頁"
+          >Facebook</a
+        ><a href="#" aria-label="雨田燻 Lei's Smoker Instagram">Instagram</a>
+      </div>
+      <p class="demo-note">
+        示意素材聲明：本網站部分品牌、粉專與場次資料為示意，僅供課程作業使用，正式營運前請以官方公告為準。
+      </p>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>

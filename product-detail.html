@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="雨田燻招牌煙燻牛胸商品明細與果木煙燻模擬體驗"
+    />
+    <title>招牌明細｜雨田燻 Lei's Smoker</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main-content">跳到主要內容</a>
+    <header class="site-header">
+      <a href="index.html" class="brand-logo" aria-label="雨田燻首頁">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <path
+            d="M32 8c-3 10 9 12 4 23-4 9-18 12-10 25"
+            fill="none"
+            stroke="#b53a20"
+            stroke-width="6"
+          />
+          <path
+            d="M43 12c-2 11 10 16 5 27-3 7-10 10-9 17"
+            fill="none"
+            stroke="#17130f"
+            stroke-width="5"
+          />
+        </svg>
+        <span class="brand-name">雨田燻 Lei's Smoker</span>
+      </a>
+      <nav class="primary-nav" id="primary-nav" aria-label="主要導覽">
+        <ul>
+          <li><a href="index.html">首頁</a></li>
+          <li><a href="brand.html">品牌介紹</a></li>
+          <li><a href="products.html">商品總覽</a></li>
+          <li>
+            <a href="product-detail.html" aria-current="page">招牌明細</a>
+          </li>
+          <li><a href="locations.html">出車地點</a></li>
+          <li><a href="checkout.html">付款與配送</a></li>
+          <li><a href="about.html">關於我們</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button type="button" id="theme-toggle-btn" aria-pressed="false">
+          日間市集模式
+        </button>
+        <a href="cart.html" class="cart-link"
+          >購物車 <span id="cart-badge" class="badge">0</span></a
+        >
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+        >
+          選單
+        </button>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <nav class="breadcrumbs container" aria-label="麵包屑導覽">
+        <a href="index.html">首頁</a><span aria-hidden="true">›</span
+        ><a href="products.html">商品總覽</a><span aria-hidden="true">›</span
+        ><span id="breadcrumb-current" aria-current="page">招牌煙燻牛胸</span>
+      </nav>
+      <section
+        id="product-detail-section"
+        class="section container"
+        aria-labelledby="detail-title"
+      >
+        <div class="detail-layout">
+          <div class="detail-gallery">
+            <!-- 【示意素材替換點】：招牌商品攝影待以該品項正式照片替換。 -->
+            <img
+              id="detail-img"
+              src="images/brisket.jpg"
+              alt="招牌煙燻牛胸切片示意照"
+            />
+            <div class="thumbnail-row" aria-label="商品照片選擇">
+              <button
+                type="button"
+                class="thumbnail-btn active"
+                data-image="images/brisket.jpg"
+                aria-label="查看煙燻牛胸切片"
+              >
+                <img src="images/brisket.jpg" alt="" />
+              </button>
+              <button
+                type="button"
+                class="thumbnail-btn"
+                data-image="images/prod-p01.jpg"
+                aria-label="查看商品套餐照"
+              >
+                <img src="images/prod-p01.jpg" alt="" />
+              </button>
+              <button
+                type="button"
+                class="thumbnail-btn"
+                data-image="images/quality-meat.jpg"
+                aria-label="查看原料示意照"
+              >
+                <img src="images/quality-meat.jpg" alt="" />
+              </button>
+            </div>
+          </div>
+          <article class="detail-info">
+            <p class="eyebrow">SIGNATURE SMOKED MEAT</p>
+            <h1 id="detail-title">招牌煙燻牛胸</h1>
+            <p class="detail-price" id="detail-price" data-price="260">
+              NT$ 260
+            </p>
+            <p>
+              台灣果木低溫慢燻 12
+              小時，保留牛胸肉豐厚肉汁與迷人煙香，搭配自製香料乾醃。
+            </p>
+            <div class="flavor-meters" aria-label="商品風味指標">
+              <label for="smoke-meter">煙燻濃度</label
+              ><meter id="smoke-meter" min="0" max="5" value="4">4/5</meter>
+              <label for="tender-meter">肉質嫩度</label
+              ><meter id="tender-meter" min="0" max="5" value="5">5/5</meter>
+              <label for="spice-meter">辣度</label
+              ><meter id="spice-meter" min="0" max="5" value="1">1/5</meter>
+            </div>
+            <fieldset class="add-ons">
+              <legend>加購配料（可複選）</legend>
+              <div class="choice-option">
+                <input
+                  id="addon-cheese"
+                  type="checkbox"
+                  name="addon"
+                  value="45"
+                  data-addon-name="煙燻起司"
+                /><label for="addon-cheese">煙燻起司 +NT$45</label>
+              </div>
+              <div class="choice-option">
+                <input
+                  id="addon-pickle"
+                  type="checkbox"
+                  name="addon"
+                  value="35"
+                  data-addon-name="手作酸黃瓜"
+                /><label for="addon-pickle">手作酸黃瓜 +NT$35</label>
+              </div>
+              <div class="choice-option">
+                <input
+                  id="addon-chili"
+                  type="checkbox"
+                  name="addon"
+                  value="30"
+                  data-addon-name="自製辣醬"
+                /><label for="addon-chili">自製辣醬 +NT$30</label>
+              </div>
+            </fieldset>
+            <div class="quantity-control" aria-label="選擇商品數量">
+              <button type="button" id="qty-minus" aria-label="減少數量">
+                −</button
+              ><label class="visually-hidden" for="detail-qty">數量</label
+              ><input
+                id="detail-qty"
+                type="number"
+                min="1"
+                max="99"
+                value="1"
+              /><button type="button" id="qty-plus" aria-label="增加數量">
+                ＋
+              </button>
+            </div>
+            <button type="button" id="detail-add-cart-btn" class="button">
+              加入購物車
+            </button>
+            <div id="detail-status" role="status" aria-live="polite"></div>
+          </article>
+        </div>
+      </section>
+
+      <section
+        id="smoker-simulator"
+        class="section simulator-section"
+        aria-labelledby="simulator-title"
+      >
+        <div class="container">
+          <p class="eyebrow">LOW &amp; SLOW INTERACTIVE</p>
+          <h2 id="simulator-title" class="section-title">模擬果木烘烤體驗</h2>
+          <div class="simulator-layout">
+            <div class="simulator-visual">
+              <div
+                id="smoke-meat-visual"
+                role="img"
+                aria-label="煙燻肉塊熟度變化示意"
+              ></div>
+              <p id="smoke-status-text" role="status" aria-live="polite">
+                爐火剛起，肉塊正在吸收果木香氣。
+              </p>
+            </div>
+            <div class="simulator-controls">
+              <label for="smoke-hours-slider"
+                >煙燻時數：<output id="smoke-hours-val" for="smoke-hours-slider"
+                  >1</output
+                >
+                小時</label
+              >
+              <input
+                type="range"
+                id="smoke-hours-slider"
+                min="1"
+                max="12"
+                value="1"
+              />
+              <div class="simulator-buttons">
+                <button
+                  type="button"
+                  id="reset-smoke-btn"
+                  class="button secondary"
+                >
+                  重設爐火</button
+                ><button
+                  type="button"
+                  id="ambient-sound-btn"
+                  aria-pressed="false"
+                >
+                  開啟營火環境音
+                </button>
+              </div>
+              <p class="simulator-note">
+                互動示意僅呈現時間與色澤變化，實際料理仍依肉品大小及設備狀況調整。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section container" aria-labelledby="storage-title">
+        <h2 id="storage-title" class="section-title">保存與復熱指南</h2>
+        <div class="storage-grid">
+          <article class="storage-card">
+            <h3>冷藏保存</h3>
+            <p>未開封冷藏 0–4 °C，建議 3 日內食用；開封後請盡速食用。</p>
+          </article>
+          <article class="storage-card">
+            <h3>冷凍保存</h3>
+            <p>冷凍 -18 °C 可保存 30 日。食用前先於冷藏室完全退冰。</p>
+          </article>
+          <article class="storage-card">
+            <h3>微波復熱</h3>
+            <p>
+              拆封後放入適用容器，覆蓋微波蓋，中火加熱 1–2 分鐘並確認中心熱透。
+            </p>
+          </article>
+          <article class="storage-card">
+            <h3>氣炸復熱</h3>
+            <p>
+              預熱至 160 °C，肉品覆蓋鋁箔加熱約 6–8 分鐘，最後移除鋁箔回烤上色。
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-brand">
+        <h2>雨田燻 Lei's Smoker</h2>
+        <p>慢火煙燻，街頭遇見美式風味。</p>
+      </div>
+      <nav class="footer-links" aria-label="頁尾快速導覽">
+        <a href="index.html">首頁</a><a href="brand.html">品牌介紹</a
+        ><a href="products.html">商品總覽</a>
+        <a href="product-detail.html">招牌明細</a
+        ><a href="locations.html">出車地點</a
+        ><a href="checkout.html">付款與配送</a> <a href="cart.html">購物車</a
+        ><a href="about.html">關於我們</a>
+      </nav>
+      <div class="social-links">
+        <a href="#" aria-label="雨田燻 Lei's Smoker Facebook粉絲專頁"
+          >Facebook</a
+        ><a href="#" aria-label="雨田燻 Lei's Smoker Instagram">Instagram</a>
+      </div>
+      <p class="demo-note">
+        示意素材聲明：本網站部分品牌、粉專與場次資料為示意，僅供課程作業使用，正式營運前請以官方公告為準。
+      </p>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>
